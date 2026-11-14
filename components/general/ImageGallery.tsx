@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ProjectImage } from '../typings/page';
 
 interface IMAGEGALLERYPROPS {
@@ -5,6 +6,8 @@ interface IMAGEGALLERYPROPS {
 }
 
 const ImageGallery = ({ data }: IMAGEGALLERYPROPS) => {
+  if (!data?.length) return null;
+
   return (
     <div>
       <div className='container mx-auto p-6'>
@@ -12,45 +15,39 @@ const ImageGallery = ({ data }: IMAGEGALLERYPROPS) => {
 
         <div className='grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-8 items-center mb-6'>
           {/* Image Section */}
-          <div>
+          <div className='relative h-72 md:h-[30rem] mb-5'>
             {/* Example with a placeholder image */}
-            <img
-              style={{
-                marginBottom: 20,
-                borderRadius: 20,
-              }}
+            <Image
               src={data[0]?.image}
               alt='Service Image'
-              className='w-full h-72 md:h-[30rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
+              fill
+              sizes='(max-width: 768px) 100vw, 50vw'
+              className='rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
             />
           </div>
 
           {/* Text Section */}
-          <div>
+          <div className='relative h-72 md:h-[30rem] mb-5'>
             {/* Example with a placeholder image */}
-            <img
-              style={{
-                marginBottom: 20,
-                borderRadius: 20,
-              }}
+            <Image
               src={data[1]?.image}
               alt='Service Image'
-              className='w-full h-72 md:h-[30rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
+              fill
+              sizes='(max-width: 768px) 100vw, 50vw'
+              className='rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
             />
           </div>
         </div>
 
         <div className='grid grid-cols-1 md:grid-cols-3 gap-x-8 md:gap-x-8 items-center mb-6'>
           {data?.slice(2)?.map((cur, i) => (
-            <div key={i}>
-              <img
-                style={{
-                  marginBottom: 20,
-                  borderRadius: 20,
-                }}
+            <div key={i} className='relative h-72 md:h-[30rem] mb-5'>
+              <Image
                 src={cur.image}
                 alt='Service Image'
-                className='w-full h-58 md:h-[30rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
+                fill
+                sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                className='rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover'
               />
             </div>
           ))}

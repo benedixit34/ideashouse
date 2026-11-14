@@ -1,6 +1,7 @@
 "use client";
 import { reviews } from "@/app/lib/utils";
 import { newsreader } from "@/app/ui/fonts";
+import Image from 'next/image';
 import CaseStudy from "@/components/general/CaseStudy";
 import { useIsMobile } from "@/components/hooks/isMobileHook";
 import GeneralLayout from "@/layouts/GeneralLayout";
@@ -252,7 +253,7 @@ export default function CaseStudyInfo({
           <div className={styles.containerr + " " + "container mx-auto px-4"}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-14">
               {images?.map((cur, i) => (
-                <img
+                <Image
                   key={i}
                   style={{
                     // marginBottom: 20,
@@ -260,6 +261,8 @@ export default function CaseStudyInfo({
                   }}
                   src={cur.image}
                   alt="Service Image"
+                  width={800}
+                  height={600}
                   className="w-full h-[12rem] md:h-[450px] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover "
                 />
               ))}

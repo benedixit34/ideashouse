@@ -1,4 +1,5 @@
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Blog } from '../typings/page'
 
@@ -19,11 +20,13 @@ export default function BlogPost({
 			}}
 		>
 			<div className='mb-2 hover:shadow-lg hover:shadow-grey-primary rounded-lg transition ease-in-out delay-150 duration-150 hover:translate-y-2 '>
-				<div className='h-[12rem] md:h-[16rem] rounded-[15px] overflow-hidden'>
-					<img
+				<div className='relative h-[12rem] md:h-[16rem] rounded-[15px] overflow-hidden'>
+					<Image
 						src={item?.featured_image}
 						alt={item.title}
-						className='w-full h-[12rem] md:h-[16rem] rounded-[15px] object-cover mb-2 transition ease-in-out hover:scale-110 delay-900 duration-500 '
+						fill
+						sizes='(max-width: 768px) 100vw, 50vw'
+						className='rounded-[15px] object-cover transition ease-in-out hover:scale-110 delay-900 duration-500 '
 					/>
 				</div>
 

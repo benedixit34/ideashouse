@@ -1,6 +1,7 @@
 "use client";
 
 import { groupByDate } from "@/app/lib/utils";
+import Image from 'next/image';
 import Animator from "@/components/general/Animator";
 import { useIsMobile } from "@/components/hooks/isMobileHook";
 import GeneralLayout from "@/layouts/GeneralLayout";
@@ -88,9 +89,12 @@ export default function Page() {
                               borderRadius: 15,
                             }}
                           >
-                            <img
-                              className="h-full md:h-[22rem] w-full object-cover rounded-[15px] "
+                            <Image
+                              className="h-auto md:h-[22rem] w-full object-cover rounded-[15px] "
                               src={item?.image}
+                              alt={item?.name ?? "Award image"}
+                              width={800}
+                              height={600}
                             />
                           </div>
                           <p className="text-[14px] md:text-base text-[#000] my-3 ">

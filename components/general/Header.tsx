@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog, Disclosure, Menu, Transition } from "@headlessui/react";
@@ -70,7 +71,7 @@ export default function Header() {
         <div className="flex justify-between items-center w-full">
           <div>
             <Link href={"/"}>
-              <img
+              <Image
                 src="/logo/logo.png"
                 className="object-contain "
                 alt="logo"

@@ -259,18 +259,16 @@ const HeroAboutPage = () => {
           >
             <video
               // ref={videoRef}
+              src="/vid/anii-720.mp4"
+              poster="/vid/anii-poster.webp"
               autoPlay
               loop
               muted
               playsInline
+              preload="none"
+              aria-hidden="true"
               className="w-full h-[80%] object-cover overflow-hidden rounded-lg"
-            >
-              <source
-                src="/vid/anii.mp4"
-                type="video/mp4"
-                className="w-full h-full"
-              />
-            </video>
+            />
             <div className="flex items-center justify-start gap-2 h-[20%] overflow-hidden ">
               <img src="/img/award.svg" alt="award" className="w-[50px]" />
               <h1 className="font-bold text-[30px] text-[#fff]">

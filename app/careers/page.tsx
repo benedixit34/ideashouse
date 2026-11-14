@@ -5,6 +5,7 @@ import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { ArrowRightIcon } from '@heroicons/react/24/solid'
+import Image from 'next/image'
 import Link from 'next/link'
 import { about_slider_images, job_benefits, want_options } from '../lib/utils'
 import { newsreader } from '../ui/fonts'
@@ -113,11 +114,16 @@ export default function Home() {
 						<div className='slider-container about_slider relative -mt-[8rem] '>
 							<Slider {...reviewSettings}>
 								{about_slider_images?.map((item, index) => (
-									<div key={index} className='px-1'>
-										<img
+									<div
+										key={index}
+										className='relative px-1 h-[15rem] sm:h-[35rem]'
+									>
+										<Image
 											src={item}
 											alt='about us photos'
-											className='rounded-[15px] relative h-[15rem] sm:h-[35rem] w-full object-cover '
+											fill
+											sizes='100vw'
+											className='rounded-[15px] object-cover '
 										/>
 									</div>
 								))}
@@ -304,9 +310,11 @@ export default function Home() {
 							{job_benefits?.map((item, index) => (
 								<div key={index} className='px-4 mb-6'>
 									<div className='bg-[#000] border border-gold-primary min-h-[305px] flex flex-col justify-center rounded-[15px] py-8 lg:py-2 px-4 xl:px-8 '>
-										<img
+										<Image
 											src={item.image}
 											alt={item.title}
+											width={224}
+											height={224}
 											className='w-[55px] h-[55px] object-contain'
 										/>
 

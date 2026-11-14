@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { get_services } from '@/redux/features/services/servicesSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import client from '@/api/client'
+import Image from 'next/image'
 import { StarIcon } from '@/public/img/RendedIcon'
 
 const HeroServices = ({
@@ -80,10 +81,12 @@ const HeroServices = ({
 								{item.name.split(' ')[0]}
 							</span>
 							<div className='absolute md:w-[30%] w-[60%] opacity-10'>
-								<img
+								<Image
 									src={item.threeD_icon}
 									alt=''
-									className='object-contain'
+									width={400}
+									height={400}
+									className='w-full h-auto object-contain'
 								/>
 							</div>
 							<span id='custom-stroke' className='z-[2] px-[5%]'>

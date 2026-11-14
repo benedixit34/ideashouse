@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { newsreader } from "../ui/fonts";
 import styles from "@/layouts/layout.module.css";
 import Slider from "react-slick";
@@ -70,10 +71,12 @@ const AboutTeamPage = () => {
             <Slider {...reviewSettings}>
               {about_office_images?.map((item, index) => (
                 <div key={index} className="px-1 ">
-                  <img
+                  <Image
                     src={item}
                     alt="about us photos"
-                    className="rounded-[15px] relative h-[15rem] sm:h-auto object-cover "
+                    width={2556}
+                    height={1078}
+                    className="rounded-[15px] w-full h-[15rem] sm:h-auto object-cover "
                   />
                 </div>
               ))}
@@ -107,11 +110,13 @@ const AboutTeamPage = () => {
             <Slider {...homeServicesCasrouselSettings}>
               {leaders?.map((item, index) => (
                 <div key={index} className="px-4">
-                  <div className="h-[300px] sm:h-[359px] md:h-[379px] lg:h-[399px] rounded-md overflow-hidden hover:shadow-xl hover:shadow-grey-primary delay-150 duration-150">
-                    <img
+                  <div className="relative h-[300px] sm:h-[359px] md:h-[379px] lg:h-[399px] rounded-md overflow-hidden hover:shadow-xl hover:shadow-grey-primary delay-150 duration-150">
+                    <Image
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-[300px] sm:h-[359px] md:h-[379px] lg:h-[399px] object-cover rounded-md transition-all ease-in-out hover:scale-105 delay-150 duration-150"
+                      fill
+                      sizes="(max-width: 992px) 50vw, 25vw"
+                      className="object-cover rounded-md transition-all ease-in-out hover:scale-105 delay-150 duration-150"
                       style={{ objectPosition: '0 20%' }}
                     />
                   </div>

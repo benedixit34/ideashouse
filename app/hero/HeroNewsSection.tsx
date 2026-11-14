@@ -6,6 +6,7 @@ import { gsap } from 'gsap'
 import { get_blogs } from '@/redux/features/blogs/blogSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import { CircularProgress } from '@mui/material'
+import Image from 'next/image'
 import { Blog } from '@/components/typings/page'
 import client from '@/api/client'
 import { StarIcon } from '@/public/img/RendedIcon'
@@ -153,11 +154,13 @@ const HeroNewsSection = () => {
 									className='w-full flex md:flex-row flex-col items-center justify-between border-y border-bg-black md:gap-20 gap-10 py-12 group '
 									key={index}
 								>
-									<div className='md:w-[35%] w-full overflow-hidden h-[400px] flex items-center justify-center ease duration-500 '>
-										<img
+									<div className='relative md:w-[35%] w-full overflow-hidden h-[400px] flex items-center justify-center ease duration-500 '>
+										<Image
 											src={item.featured_image}
 											alt=''
-											className='h-full w-full object-cover group-hover:scale-110 ease duration-500 '
+											fill
+											sizes='(max-width: 768px) 100vw, 35vw'
+											className='object-cover group-hover:scale-110 ease duration-500 '
 										/>
 									</div>
 									<div className='flex flex-col md:w-[65%] w-full md:gap-24 gap-10'>

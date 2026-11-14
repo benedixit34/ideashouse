@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
 import { Parallax } from 'react-scroll-parallax'
 
 const headlines = [
@@ -56,7 +57,7 @@ const HeroIntro = () => {
 				translateY={[-30, 100]}
 				className='object-contain absolute left-0 w-[30%] bottom-0 opacity-[0.015]'
 			>
-				<img
+				<Image
 					src='/logo/logo.png'
 					className='w-full'
 					//   className="object-contain absolute left-0 w-[30%] bottom-0 opacity-40"

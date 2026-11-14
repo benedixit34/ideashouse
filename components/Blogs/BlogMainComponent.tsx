@@ -2,6 +2,7 @@
 
 import { newsreader } from '@/app/ui/fonts'
 import BlogPost from '@/components/custom/BlogPost'
+import Image from 'next/image'
 import PageButton from '@/components/custom/PageButton'
 import GeneralLayout from '@/layouts/GeneralLayout'
 import styles from '@/layouts/layout.module.css'
@@ -103,14 +104,16 @@ export default function BlogMainComponent({
 									}}
 								>
 									<div className='grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-8 items-center mb-6  '>
-										<div className='h-[12rem] md:h-[25rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] overflow-hidden'>
+										<div className='relative h-[12rem] md:h-[25rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] overflow-hidden'>
 											{/* Example with a placeholder image */}
-											<img
+											<Image
 												src={
 													pageData[0]?.featured_image
 												}
 												alt='Service Image'
-												className='w-full h-[12rem] md:h-[25rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover transition ease-in-out hover:scale-110 delay-150 duration-150'
+												fill
+												sizes='(max-width: 768px) 100vw, 50vw'
+												className='rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover transition ease-in-out hover:scale-110 delay-150 duration-150'
 											/>
 										</div>
 

@@ -1,4 +1,5 @@
 import { StarIcon } from '@/public/img/RendedIcon'
+import Image from 'next/image'
 import { get_brands } from '@/redux/features/brands/brandSlices'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import Link from 'next/link'
@@ -75,11 +76,14 @@ const HeroPartnersSection = () => {
 							key={index}
 						>
 							<div
-								className={`h-[7rem] flex justify-center items-center  border-bg-black`}
+								className={`relative h-[7rem] flex justify-center items-center  border-bg-black`}
 							>
-								<img
+								<Image
 									src={item?.brand_image}
-									className='grayscale hover:grayscale-0 w-[100%] sm:w-[100px]  object-contain transition ease-in-out duration-900 delay-75 hover:-translate-y-2 mb-2 '
+									alt={item?.name ?? 'Brand logo'}
+									width={100}
+									height={100}
+									className='grayscale hover:grayscale-0 w-full sm:w-[100px] h-auto object-contain transition ease-in-out duration-900 delay-75 hover:-translate-y-2 mb-2 '
 								/>
 							</div>
 						</Link>

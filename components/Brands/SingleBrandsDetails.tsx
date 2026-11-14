@@ -2,6 +2,7 @@
 
 import { reviews } from "@/app/lib/utils";
 import { newsreader } from "@/app/ui/fonts";
+import Image from 'next/image';
 import PageButton from "@/components/custom/PageButton";
 import { useIsMobile } from "@/components/hooks/isMobileHook";
 import GeneralLayout from "@/layouts/GeneralLayout";
@@ -49,7 +50,13 @@ export default function SingleBrandsDetails({
             <h1 className="text-[30px] md:text-[40px] mb-[40px] text-[#000] ">
               {brands?.name}
             </h1>
-            <img src={brands.brand_image} className=" w-[60%] sm:w-full " />
+            <Image
+              src={brands.brand_image}
+              alt={brands.name}
+              width={400}
+              height={200}
+              className="w-[60%] sm:w-full h-auto object-contain"
+            />
           </div>
         </header>
         <section

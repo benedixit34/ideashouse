@@ -1,6 +1,7 @@
 "use client";
 
 import BlogPost from "@/components/custom/BlogPost";
+import Image from 'next/image';
 import GeneralLayout from "@/layouts/GeneralLayout";
 import { get_blogs } from "@/redux/features/blogs/blogSlice";
 import { BLOGSPROPS } from "@/redux/features/blogs/blogState";
@@ -92,12 +93,14 @@ export default function BlogComponent() {
                       }}
                     >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 md:gap-x-8 items-center mb-6  ">
-                        <div>
+                        <div className="relative h-[12rem] md:h-[30rem]">
                           {/* Example with a placeholder image */}
-                          <img
+                          <Image
                             src={blogState?.featured_blogs[0]?.featured_image}
                             alt="Service Image"
-                            className="w-full h-[12rem] md:h-[30rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover "
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover "
                           />
                         </div>
 

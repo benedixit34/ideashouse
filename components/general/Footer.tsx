@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import Paragraph from './Paragraph'
 import { MapPinIcon } from '@heroicons/react/24/solid'
@@ -199,7 +200,7 @@ export default function Footer() {
 				<div>
 					<div className='block md:flex justify-between items-end'>
 						<div className='mt-3 md:mt-0 block md:flex items-end gap-9'>
-							<img
+							<Image
 								src='/logo/logo.png'
 								className='object-contain w-auto h-[57px] mb-2 sm:mb-0'
 								alt='logo'

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import Animator from "@/components/general/Animator";
 import GeneralLayout from "@/layouts/GeneralLayout";
 import styles from "@/layouts/layout.module.css";
@@ -74,12 +75,14 @@ export default function Home() {
                   <div
                     className={` ${
                       index % 2 !== 0 ? "md:order-first  " : "md:order-last "
-                    } mb-0 serv_div1 h-[12rem] md:h-[30rem] overflow-hidden rounded-t-[15px] rounded-b-none md:rounded-[15px]`}
+                    } mb-0 serv_div1 relative h-[12rem] md:h-[30rem] overflow-hidden rounded-t-[15px] rounded-b-none md:rounded-[15px]`}
                   >
-                    <img
+                    <Image
                       src={item.image}
                       alt="Service Image"
-                      className="w-full h-[12rem] md:h-[30rem] rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover transition-all delay-150 duration-150 ease-in-out "
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="rounded-t-[15px] rounded-b-none md:rounded-[15px] shadow-lg object-cover transition-all delay-150 duration-150 ease-in-out "
                     />
                   </div>
 
@@ -89,8 +92,10 @@ export default function Home() {
                       index % 2 !== 0 ? "md:order-last " : "md:order-first "
                     } serv_div2 p-6 md:p-14 bg-[#161616] h-full w-full flex justify-center flex-col text-left rounded-t-none rounded-b-[15px] md:rounded-[15px] transition-all delay-150 duration-150 ease-in-out`}
                   >
-                    <img
+                    <Image
                       src={item.icon}
+                      width={80}
+                      height={80}
                       className="h-20 w-20 object-contain mb-7 transition-all delay-150 duration-150 ease-in-out"
                       alt="Service Icon"
                     />

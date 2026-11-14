@@ -149,9 +149,15 @@ export default function Home() {
 								}
 							>
 								<div className='relative h-[450px] sm:h-[492px] md:h-[592px] jumbo_video'>
-									<img
-										src='/home/jumbo_video.gif'
-										alt='MTN case study image'
+									<video
+										src='/home/jumbo_video.mp4'
+										poster='/home/jumbo_video-poster.webp'
+										autoPlay
+										loop
+										muted
+										playsInline
+										preload='none'
+										aria-hidden='true'
 										className='absolute object-cover h-full w-full rounded-[15px] '
 									/>
 

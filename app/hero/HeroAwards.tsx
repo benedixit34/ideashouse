@@ -4,6 +4,7 @@ import Slider, { Settings } from 'react-slick'
 import SplitType from 'split-type'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
+import Image from 'next/image'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import { get_awards } from '@/redux/features/awards/awardSlice'
 import { StarIcon } from '@/public/img/RendedIcon'
@@ -159,17 +160,21 @@ const AwardImageTile = ({ image }: { image: string }) => {
 		<div className='relative flex items-center justify-center overflow-hidden object-cover border rounded-md border-[#6a6a6a] w-full h-[80%]'>
 			{/* Blurred background for mobile */}
 			<div className='absolute inset-0 '>
-				<img
+				<Image
 					src={image}
 					alt=''
-					className='w-full h-full object-cover blur-[8px] scale-110 opacity-80'
+					fill
+					sizes='300px'
+					className='object-cover blur-[8px] scale-110 opacity-80'
 				/>
 			</div>
 			{/* Main image */}
-			<img
+			<Image
 				src={image}
 				alt=''
-				className='relative z-10 w-full h-full md:object-cover object-contain'
+				fill
+				sizes='(max-width: 768px) 90vw, 300px'
+				className='z-10 md:object-cover object-contain'
 			/>
 		</div>
 	)

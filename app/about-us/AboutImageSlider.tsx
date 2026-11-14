@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Slider, { Settings } from "react-slick";
 import { about_slider_images, value_options } from "../lib/utils";
 import gsap from "gsap";
@@ -72,11 +73,13 @@ const AboutImageSlider = () => {
         <div className="!z-[2]" id="image-zoom">
           <Slider {...settings} className="w-full md:h-[40dvh] md:mt-0 mt-[10dvh]">
             {about_slider_images?.map((item, index) => (
-              <div key={index} className="px-1">
-                <img
+              <div key={index} className="relative px-1 h-[15rem] sm:h-[45rem]">
+                <Image
                   src={item}
                   alt="about us photos"
-                  className="rounded-[15px] relative h-[15rem] sm:h-[45rem] w-full object-cover  "
+                  fill
+                  sizes="100vw"
+                  className="rounded-[15px] object-cover"
                 />
               </div>
             ))}

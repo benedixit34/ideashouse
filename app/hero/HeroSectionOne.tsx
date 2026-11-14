@@ -1,10 +1,31 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import SplitType from "split-type";
 import { gsap, Expo } from "gsap";
 import { StarIcon } from "@/public/img/RendedIcon";
 
 const HeroSectionOne = () => {
-  const videoRef = React.createRef<HTMLVideoElement>();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  // The poster renders immediately, then the loop is fetched once the browser
+  // is idle so it never competes with the first paint.
+  useEffect(() => {
+    const src = window.matchMedia("(max-width: 640px)").matches
+      ? "/vid/hero-loop-360.mp4"
+      : "/vid/hero-loop-720.mp4";
+
+    const start = () => setVideoSrc(src);
+
+    if ("requestIdleCallback" in window) {
+      const idleId = (window as any).requestIdleCallback(start, {
+        timeout: 2000,
+      });
+      return () => (window as any).cancelIdleCallback(idleId);
+    }
+
+    const timeout = setTimeout(start, 800);
+    return () => clearTimeout(timeout);
+  }, []);
 
   useEffect(() => {
     const splitTypes = document.querySelectorAll(".hero-text-split");
@@ -89,17 +110,23 @@ const HeroSectionOne = () => {
 
       <video
         ref={videoRef}
+        src={videoSrc ?? undefined}
+        poster="/vid/hero-poster.webp"
         autoPlay
         loop
         muted
         playsInline
+        preload="none"
+        aria-hidden="true"
+        onCanPlay={(event) => {
+          // Some browsers ignore autoplay when src is attached after mount.
+          event.currentTarget.play().catch(() => {});
+        }}
         className="absolute bottom-[10%] right-[10%] w-[60%] h-[40dvh] object-cover "
         style={{
           clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)", // Initial clip-path hides the video
         }}
-      >
-        <source src="/vid/IDH web video.mp4" type="video/mp4" />
-      </video>
+      />
     </div>
   );
 };

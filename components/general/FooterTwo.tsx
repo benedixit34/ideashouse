@@ -3,6 +3,7 @@ import { get_location } from '@/redux/features/locations/locationSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import React, { useEffect, useState } from 'react'
 import { LOCATIONPROPS } from '../typings/page'
+import Image from 'next/image'
 import Link from 'next/link'
 import client from '@/api/client'
 import { toast } from 'react-toastify'
@@ -200,7 +201,13 @@ const FooterTwo = () => {
 			{/* bottom */}
 			<div className='flex md:flex-row flex-col justify-between items-center py-5 px-[5%] md:gap-0 gap-5'>
 				<div className='flex items-center justify-center gap-5 md:flex-row flex-col'>
-					<img src='/logo/logo.png' alt='' className='w-[57px]' />
+					<Image
+						src='/logo/logo.png'
+						alt=''
+						width={225}
+						height={228}
+						className='w-[57px] h-auto'
+					/>
 					<p className='text-[#FFFFFF] md:text-[19px] text-[14px]   uppercase italic font-normal'>
 						© Ideas House {new Date().getFullYear()} - All Rights
 						Reserved

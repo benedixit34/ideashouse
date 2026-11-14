@@ -2,6 +2,7 @@
 
 "use client";
 
+import Image from 'next/image';
 import GeneralLayout from "@/layouts/GeneralLayout";
 import styles from "@/layouts/layout.module.css";
 import { get_brands } from "@/redux/features/brands/brandSlices";
@@ -131,8 +132,11 @@ export default function Page() {
                             : "h-[10rem]"
                         } border-[.5px] border-[#D9D9D9] flex justify-center items-center `}
                       >
-                        <img
+                        <Image
                           src={item?.brand_image}
+                          alt={item?.name ?? "Brand logo"}
+                          width={100}
+                          height={50}
                           className="grayscale hover:grayscale-0 w-[80px] sm:w-[100px] h-[40px] sm:h-[50px] object-contain "
                         />
                         {String(index * 3).includes("9") ? (

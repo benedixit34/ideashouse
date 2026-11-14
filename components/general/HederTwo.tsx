@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { NAVIGATION } from '@/app/lib/constants'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -130,7 +131,7 @@ const Navbar = ({ isOpen, setIsOpen }: NavbarProps) => {
 						onClick={() => route('/')}
 						className='mt-0 py-3 px-7 text-white cursor-pointer'
 					>
-						<img
+						<Image
 							src='/logo/logo.png'
 							className={`object-contain  ${
 								isSmallHeight
@@ -547,7 +548,7 @@ const Navbar = ({ isOpen, setIsOpen }: NavbarProps) => {
 				} flex items-center justify-between sm:justify-between px-[5%] w-full p-5 fixed pointer-events-auto z-[9] ease duration-500`}
 			>
 				<Link href={'/'}>
-					<img
+					<Image
 						src='/logo/logo.png'
 						className='object-contain md:w-[60px] w-[40px]'
 						alt='logo'

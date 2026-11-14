@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { CaseStudyData } from '../typings/page'
 
@@ -21,11 +22,13 @@ export default function CaseStudy({
 						},
 					}}
 				>
-					<div className='relative casestudy_gradient overflow-hidden rounded-[15px] hover:shadow-lg hover:shadow-grey-primary'>
-						<img
+					<div className='relative casestudy_gradient overflow-hidden rounded-[15px] h-[20rem] md:h-[25rem] lg:h-[35rem] hover:shadow-lg hover:shadow-grey-primary'>
+						<Image
 							src={item?.page_bg}
 							alt={item.name}
-							className='w-full rounded-[15px] mb-3 h-[20rem] md:h-[25rem] lg:h-[35rem] object-cover transition ease-in-out hover:scale-150 delay-150 duration-150 '
+							fill
+							sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+							className='rounded-[15px] object-cover transition ease-in-out hover:scale-150 delay-150 duration-150 '
 						/>
 
 						<div className='p-3 absolute bottom-0 left-0 z-10 bg-[rgba(17,17,17,.5)] w-full rounded-b-[15px] '>

@@ -26,11 +26,16 @@ interface CacheEntry {
 
 const cache = new Map<string, CacheEntry>()
 
+const isServer = typeof window === 'undefined'
+
 const http = axios.create({
 	baseURL: config.baseURL,
 
 	timeout: 100000,
 	//   withCredentials: true,
+	// Cloudflare Workers have no XHR. Forcing the fetch adapter on the server
+	// stops axios from pulling in the Node http adapter (and its built-ins).
+	adapter: isServer ? 'fetch' : undefined,
 	headers: {
 		common: {
 			Accept: '*/*',

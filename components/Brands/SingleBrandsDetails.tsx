@@ -50,13 +50,15 @@ export default function SingleBrandsDetails({
             <h1 className="text-[30px] md:text-[40px] mb-[40px] text-[#000] ">
               {brands?.name}
             </h1>
-            <Image
-              src={brands.brand_image}
-              alt={brands.name}
-              width={400}
-              height={200}
-              className="w-[60%] sm:w-full h-auto object-contain"
-            />
+            {brands && (
+              <Image
+                src={brands.brand_image}
+                alt={brands.name}
+                width={400}
+                height={200}
+                className="w-[60%] sm:w-full h-auto object-contain"
+              />
+            )}
           </div>
         </header>
         <section

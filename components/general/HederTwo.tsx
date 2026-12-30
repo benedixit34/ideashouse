@@ -6,7 +6,7 @@ import {
 	useEffect,
 	useState,
 } from 'react'
-import { NAVIGATION } from '@/app/lib/constants'
+import { NAVIGATION, NIGERIA_ADDRESS } from '@/app/lib/constants'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -402,8 +402,7 @@ const Navbar = ({ isOpen, setIsOpen }: NavbarProps) => {
 										isSmallHeight ? 'text-sm' : ''
 									}`}
 								>
-									Glass House, Beside 24 Odunukan Avenue, Off
-									Oregun-Opebi, Ikeja, Lagos, Nigeria.
+									{NIGERIA_ADDRESS}
 								</h5>
 							</div>
 							<div

@@ -1,39 +1,50 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Parallax } from 'react-scroll-parallax'
-import { gsap } from 'gsap'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { get_services } from '@/redux/features/services/servicesSlice'
-import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import client from '@/api/client'
 import Image from 'next/image'
-import { StarIcon } from '@/public/img/RendedIcon'
+import client from '@/api/client'
+
+type Service = {
+	id?: number
+	name: string
+	slug: string
+	threeD_icon: string
+}
+
+type HeroServicesProps = {
+	serviceData?: Service[]
+	setViewUpdatedCount?: React.Dispatch<React.SetStateAction<number>>
+	viewUpdatedCount?: number
+}
 
 const HeroServices = ({
+	serviceData: providedServiceData,
 	setViewUpdatedCount,
-	viewUpdatedCount,
-}: {
-	setViewUpdatedCount: React.Dispatch<React.SetStateAction<number>>
-	viewUpdatedCount: number
-}) => {
+}: HeroServicesProps) => {
+	const [fetchedServiceData, setFetchedServiceData] = useState<Service[]>([])
+	const serviceData = providedServiceData ?? fetchedServiceData
 	const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>(
 		'down'
 	)
-	const [serviceData, setServiceData] = useState([])
-	const [isLoadingService, setIsLoadingisLoadingService] = useState(true)
 
-	let url = '/services'
-
-	const getServices = async () => {
-		setIsLoadingisLoadingService(true)
-		const response = await client.get(url)
-		const data = response.data.data.services ?? []
-		setServiceData(data)
-		setViewUpdatedCount(viewUpdatedCount++)
-		setIsLoadingisLoadingService(false)
-	}
 	useEffect(() => {
-		getServices()
-	}, [])
+		if (providedServiceData) return
+
+		let cancelled = false
+		client
+			.get('/services')
+			.then((response) => {
+				if (cancelled) return
+				setFetchedServiceData(response.data?.data?.services ?? [])
+				setViewUpdatedCount?.((count) => count + 1)
+			})
+			.catch((error) => {
+				console.error('Failed to load services:', error)
+			})
+
+		return () => {
+			cancelled = true
+		}
+	}, [providedServiceData, setViewUpdatedCount])
 
 	const handleScroll = (event: WheelEvent) => {
 		if (event.deltaY < 0) {
@@ -53,7 +64,7 @@ const HeroServices = ({
 	return (
 		<div>
 			<div className='w-full items-center justify-center flex flex-col '>
-				{serviceData.map((item: any, index: number) => (
+				{serviceData.map((item: Service, index: number) => (
 					<Link
 						className={`xl:text-[120px] uppercase font-normal bg-transparent w-full xl:!leading-[9rem]  max-[642px]:text-[80px] max-[442px]:!text-[50px] max-[642px]:leading-normal max-[406px]:!text-[38px] max-[406px]:leading-[38px] flex flex-col items-center justify-center md:h-[100dvh] h-[60dvh] sticky top-0 cursor-pointer lg:text-[40px] overflow-hidden text-center lg:!leading-[44px]  ${
 							index % 2 === 1 ? 'bg-bg-black' : 'bg-[#323232]'

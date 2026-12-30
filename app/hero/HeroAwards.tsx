@@ -37,7 +37,7 @@ const HeroAwards = () => {
 			{
 				breakpoint: 1091,
 				settings: {
-					slidesToShow: 1,
+					slidesToShow: 3,
 					slidesToScroll: 1,
 				},
 			},

@@ -1,4 +1,5 @@
 import { StarIcon } from '@/public/img/RendedIcon'
+import { NIGERIA_ADDRESS } from '@/app/lib/constants'
 import { get_location } from '@/redux/features/locations/locationSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import React, { useEffect, useState } from 'react'
@@ -109,7 +110,9 @@ const FooterTwo = () => {
 									</div>
 
 									<h5 className='text-[#fff] italic  uppercase w-[95%] md:text-[16px] text-[12px]'>
-										{item.address}
+										{item.name.toLowerCase() === 'nigeria'
+											? NIGERIA_ADDRESS
+											: item.address}
 									</h5>
 								</div>
 							)

@@ -3,6 +3,7 @@ import React from "react";
 import { useIsMobile } from "./hooks/isMobileHook";
 
 import Typography from "./custom/Typography";
+import { NIGERIA_ADDRESS } from "@/app/lib/constants";
 
 export default function Footer() {
   const mobile = useIsMobile();
@@ -23,10 +24,7 @@ export default function Footer() {
           <p className="mt-5">Ideas House Marketing </p>
           <p className="mt-2">Communications Limited</p>
           <p className="mt-2" style={{ fontWeight: 200 }}>
-            1 Gbindi Ninuola Street, Brooks Estate,
-          </p>
-          <p className="mt-2" style={{ fontWeight: 200 }}>
-            OffC.M.D Road, Magodo, Lagos
+            {NIGERIA_ADDRESS}
           </p>
           <a
             className="mt-5"

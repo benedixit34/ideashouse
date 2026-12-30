@@ -36,7 +36,6 @@ const HeroCaseStudyTwo = () => {
           if (index > 2 || !item.video_url) return null; // Check for video_url
 
           const videoUrl = item.video_url.split("?")[0];
-          const videoId = videoUrl.split("/").pop(); // Get video ID
 
           return (
             <Link
@@ -49,15 +48,18 @@ const HeroCaseStudyTwo = () => {
               className="relative px-[5%] flex items-start justify-end group ease duration-500 cursor-pointer "
               key={index}
             >
-              <iframe
+              <video
                 width="400"
                 height="200"
-                src={`${videoUrl}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="rounded-lg  opacity-0 group-hover:opacity-100 ease duration-500 md:block hidden z-[2]"
-              ></iframe>
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls={false}
+                className="h-[180px] object-cover rounded-lg opacity-0 group-hover:opacity-100 ease duration-500 md:block hidden z-[2]"
+              >
+                <source src={videoUrl} type="video/mp4" />
+              </video>
               <div className="md:border-b-2 border-b md:py-8 py-4 flex md:flex-row flex-col items-center justify-between md:w-[70%] w-full group-hover:opacity-40 ease duration-500 border-bg-black">
                 <h1 className="font-bold md:text-[40px] text-[25px] text-bg-black md:w-fit w-full uppercase md:leading-auto leading-[30px]">
                   {item.name}

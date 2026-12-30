@@ -1,3 +1,6 @@
+export const NIGERIA_ADDRESS =
+	'GlassHouse, 24 Odunukan Street, Off Opebi Link Bridge Oregun Ikeja'
+
 export const NAVIGATION = [
 	{
 		number: '01',

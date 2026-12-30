@@ -2,9 +2,14 @@
 
 import client from '@/api/client'
 import SingleBlogInfo from '@/components/Blogs/SingleBlogInfo'
-export async function generateMetadata({ searchParams }: any) {
+export async function generateMetadata({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/blogs/${searchParams?.id}`)).data
+		const res = (await client.get(`/blogs/${id}`)).data
 		return {
 			title: res.data?.blog.title,
 			description: res.data?.blog.sub_title,
@@ -43,10 +48,11 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/blogs/${searchParams?.id}`)).data
+		const res = (await client.get(`/blogs/${id}`)).data
 		const blogs = (await client.get(`/blogs`)).data
 
 		return <SingleBlogInfo res={res.data?.blog} blogs={blogs?.data?.data} />

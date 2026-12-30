@@ -3,9 +3,14 @@
 import client, { config } from '@/api/client'
 import ProjectInfo from '@/components/Projects/ProjectInfo'
 
-export async function generateMetadata({ searchParams }: any) {
+export async function generateMetadata({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/projects/${searchParams?.id}`)).data
+		const res = (await client.get(`/projects/${id}`)).data
 
 		return {
 			title: res.data?.project?.name,
@@ -42,10 +47,11 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/projects/${searchParams?.id}`)).data
+		const res = (await client.get(`/projects/${id}`)).data
 
 		return <ProjectInfo {...res.data} />
 	} catch (error: any) {

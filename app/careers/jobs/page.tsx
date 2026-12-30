@@ -7,15 +7,16 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/careers/${searchParams?.id}`)).data
+		const res = (await client.get(`/careers/${id}`)).data
 
 		return (
 			<SingleJobDetails
 				{...res.data?.opening}
-				queryId={searchParams?.id}
+				queryId={id}
 			/>
 		)
 	} catch (error: any) {

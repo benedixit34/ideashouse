@@ -7,10 +7,11 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/case-study/${searchParams?.id}`)).data
+		const res = (await client.get(`/case-study/${id}`)).data
 
 		return <CaseStudyInfo {...res.data} />
 	} catch (error: any) {

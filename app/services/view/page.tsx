@@ -1,9 +1,14 @@
 import client from '@/api/client'
 import ServiceInfo from '@/components/Services/ServiceInfo'
 
-export async function generateMetadata({ searchParams }: any) {
+export async function generateMetadata({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/services/${searchParams?.id}`)).data
+		const res = (await client.get(`/services/${id}`)).data
 		return {
 			title: `${res.data?.service?.name} - Ideas House Africa`,
 			description: res.data?.service?.description,
@@ -43,10 +48,11 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/services/${searchParams?.id}`)).data
+		const res = (await client.get(`/services/${id}`)).data
 		if (res) {
 			return (
 				<ServiceInfo

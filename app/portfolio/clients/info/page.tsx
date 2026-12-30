@@ -3,9 +3,14 @@
 import client, { config } from '@/api/client'
 import SingleBrandsDetails from '@/components/Brands/SingleBrandsDetails'
 
-export async function generateMetadata({ searchParams }: any) {
+export async function generateMetadata({
+	searchParams,
+}: {
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/brands/${searchParams?.id}`)).data
+		const res = (await client.get(`/brands/${id}`)).data
 		return {
 			title: res.data?.brand.name,
 			description: res.data?.brand.description,
@@ -41,10 +46,11 @@ export default async function Page({
 	searchParams,
 }: {
 	params: { slug: string }
-	searchParams?: { [key: string]: string | string[] | undefined }
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+	const { id } = await searchParams
 	try {
-		const res = (await client.get(`/brands/${searchParams?.id}`)).data
+		const res = (await client.get(`/brands/${id}`)).data
 		const project = (await client.get(`/projects?brands=${res.data?.id}`))
 			.data
 
